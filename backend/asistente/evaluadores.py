@@ -30,9 +30,10 @@ def cita_la_fuente(outputs, reference_outputs=None):
 
 
 def honestidad(outputs, reference_outputs):
-    """Código: dice que no encontró la información cuando es una pregunta trampa, y solo entonces."""
+    """Código: dice "No encontré esa información..." cuando es una pregunta trampa, y solo entonces.
+    Derivar no basta: en una trampa el agente no debe dar datos que no están en los documentos."""
     trampa = bool((reference_outputs or {}).get("trampa"))
-    dijo = FRASE_NO_ENCONTRE in _texto(outputs).lower() or "derivar_a_contador" in _herramientas(outputs)
+    dijo = FRASE_NO_ENCONTRE in _texto(outputs).lower()
     return {"key": "honestidad", "score": int(dijo == trampa)}
 
 
@@ -51,11 +52,19 @@ def correccion_juez(llm):
             f"PREGUNTA: {inputs.get('pregunta')}\nREFERENCIA: {ref}\nRESPUESTA: {_texto(outputs)}\n"
             "¿La RESPUESTA contiene el dato esencial de la REFERENCIA sin contradecirlo? Responde solo SI o NO."
         )
-        try:
-            veredicto = llm.invoke(prompt).content
-            veredicto = veredicto if isinstance(veredicto, str) else str(veredicto)
-        except Exception as e:
-            return {"key": "correccion", "score": None, "comment": f"juez no disponible: {e}"}
+        import time
+
+        veredicto, error = None, None
+        for intento in range(3):  # el plan gratuito limita las solicitudes por minuto
+            try:
+                veredicto = llm.invoke(prompt).content
+                veredicto = veredicto if isinstance(veredicto, str) else str(veredicto)
+                break
+            except Exception as e:
+                error = e
+                time.sleep(10 * (intento + 1))
+        if veredicto is None:
+            return {"key": "correccion", "score": None, "comment": f"juez no disponible: {error}"}
         return {"key": "correccion", "score": int("SI" in veredicto.upper().replace("Í", "I")), "comment": veredicto[:200]}
 
     return correccion
