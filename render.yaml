@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: eq-asistente-tributario
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: LANGSMITH_TRACING
+        value: "true"
+      - key: LANGSMITH_AGENT_ID
+        value: eq-asistente-tributario
+      - key: LANGSMITH_AGENT_ENVIRONMENT
+        value: production
+      - key: AGENTE_VERSION
+        value: v1
+      - key: MODELO
+        value: gemini-2.5-flash

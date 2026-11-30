@@ -1,0 +1,43 @@
+{
+  "_nota": "Padrón de DEMOSTRACIÓN con contribuyentes ficticios. No son clientes reales.",
+  "20600000013": {
+    "razon_social": "AGROEXPORT PISCO DEMO S.A.C.",
+    "estado": "ACTIVO",
+    "condicion": "HABIDO",
+    "regimen": "Régimen MYPE Tributario",
+    "buen_contribuyente": false,
+    "actividad": "Cultivo de uvas"
+  },
+  "20600000021": {
+    "razon_social": "TRANSPORTES SAN CLEMENTE DEMO E.I.R.L.",
+    "estado": "ACTIVO",
+    "condicion": "HABIDO",
+    "regimen": "Régimen General",
+    "buen_contribuyente": false,
+    "actividad": "Transporte de carga por carretera"
+  },
+  "10400000013": {
+    "razon_social": "QUISPE MAMANI ROSA (DEMO)",
+    "estado": "ACTIVO",
+    "condicion": "HABIDO",
+    "regimen": "Nuevo RUS",
+    "buen_contribuyente": false,
+    "actividad": "Venta minorista de abarrotes"
+  },
+  "20600000030": {
+    "razon_social": "INVERSIONES ICA SUR DEMO S.A.",
+    "estado": "BAJA DE OFICIO",
+    "condicion": "NO HABIDO",
+    "regimen": "Régimen General",
+    "buen_contribuyente": false,
+    "actividad": "Construcción de edificios"
+  },
+  "20600000048": {
+    "razon_social": "COMERCIAL PARACAS DEMO S.A.C.",
+    "estado": "ACTIVO",
+    "condicion": "HABIDO",
+    "regimen": "Régimen Especial (RER)",
+    "buen_contribuyente": false,
+    "actividad": "Venta de materiales de construcción"
+  }
+}

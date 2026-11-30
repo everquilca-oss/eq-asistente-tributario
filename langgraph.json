@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": {"eq-asistente-tributario": "./backend/asistente/agente.py:graph"},
+  "env": ".env"
+}
