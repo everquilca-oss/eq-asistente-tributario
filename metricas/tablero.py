@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 from langsmith import Client
 
-# Precio de referencia por millón de tokens (USD) de gemini-2.5-flash en el plan pagado.
+# Precio de referencia por millón de tokens (USD) del modelo Flash-Lite (referencial).
 # En el plan gratuito de Google AI Studio el costo real es 0; se informa como referencia.
 PRECIO_ENTRADA = 0.30
 PRECIO_SALIDA = 2.50

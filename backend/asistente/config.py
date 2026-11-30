@@ -16,8 +16,8 @@ DB_PATH = Path(os.getenv("DB_PATH", BASE.parents[1] / "memoria.db"))
 
 # Modelo
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
-MODELO = os.getenv("MODELO", "gemini-2.5-flash")
-MODELO_RESPALDO = os.getenv("MODELO_RESPALDO", "gemini-2.5-flash-lite")
+MODELO = os.getenv("MODELO", "gemini-3.5-flash-lite")
+MODELO_RESPALDO = os.getenv("MODELO_RESPALDO", "gemini-3.1-flash-lite")
 MODELO_EMBEDDINGS = os.getenv("MODELO_EMBEDDINGS", "models/gemini-embedding-001")
 
 # Versión del agente (v1 = instrucciones originales, v2 = optimizadas)
