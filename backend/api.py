@@ -95,7 +95,7 @@ def consulta(c: Consulta, tareas: BackgroundTasks):
 
 @app.post("/feedback", dependencies=[Depends(verificar_clave)])
 def feedback(f: Feedback):
-    Client().create_feedback(f.run_id, key=f.clave, score=f.puntaje, comment=f.comentario, feedback_source_type="app")
+    Client().create_feedback(f.run_id, key=f.clave, score=f.puntaje, comment=f.comentario, feedback_source_type="api")
     return {"ok": True}
 
 
@@ -123,7 +123,7 @@ def admin_evaluar(tareas: BackgroundTasks, version: str = "v1"):
 def admin_metricas(dias: int = 7):
     from metricas.tablero import calcular
 
-    _estado_admin["metricas"] = calcular(config.PROYECTO_LANGSMITH, dias)
+    _estado_admin["metricas"] = calcular(config.AGENT_ID, config.AGENT_ENV, dias)
     return _estado_admin["metricas"]
 
 

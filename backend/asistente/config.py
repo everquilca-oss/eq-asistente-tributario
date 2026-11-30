@@ -23,11 +23,14 @@ MODELO_EMBEDDINGS = os.getenv("MODELO_EMBEDDINGS", "models/gemini-embedding-001"
 # Versión del agente (v1 = instrucciones originales, v2 = optimizadas)
 VERSION = os.getenv("AGENTE_VERSION", "v2")
 
-# LangSmith: el agente y el entorno definen el proyecto donde caen las trazas
+# LangSmith: LANGSMITH_AGENT_ID + LANGSMITH_AGENT_ENVIRONMENT direccionan las trazas al agente y su entorno.
+# No se define LANGSMITH_PROJECT: si se definen ambos, el SDK no traza (conflicto de destino).
 AGENT_ID = os.getenv("LANGSMITH_AGENT_ID", "eq-asistente-tributario")
 AGENT_ENV = os.getenv("LANGSMITH_AGENT_ENVIRONMENT", "local")
-os.environ.setdefault("LANGSMITH_PROJECT", f"{AGENT_ID}-{AGENT_ENV}")
-PROYECTO_LANGSMITH = os.environ["LANGSMITH_PROJECT"]
+os.environ.setdefault("LANGSMITH_AGENT_ID", AGENT_ID)
+os.environ.setdefault("LANGSMITH_AGENT_ENVIRONMENT", AGENT_ENV)
+os.environ.pop("LANGSMITH_PROJECT", None)
+PROYECTO_LANGSMITH = f"{AGENT_ID} · {AGENT_ENV}"
 
 # Seguridad de la API
 API_KEY = os.getenv("API_KEY", "")

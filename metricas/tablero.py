@@ -16,8 +16,18 @@ def _pct(valores, p):
     return round(v[min(len(v) - 1, int(round(p / 100 * (len(v) - 1))))], 2)
 
 
-def calcular(proyecto: str, dias: int = 7) -> dict:
+def proyecto_del_entorno(client: Client, agente: str, entorno: str) -> str:
+    """El entorno de un agente en LangSmith guarda sus trazas en un proyecto (tracer session)."""
+    ag = client.agents.retrieve(agente)
+    for env in ag.environments:
+        if env.environment.lower() == entorno.lower():
+            return env.tracer_session_name
+    raise ValueError(f"El agente {agente} no tiene el entorno {entorno} en LangSmith todavía.")
+
+
+def calcular(agente: str, entorno: str = "production", dias: int = 7) -> dict:
     client = Client()
+    proyecto = proyecto_del_entorno(client, agente, entorno)
     desde = datetime.now(timezone.utc) - timedelta(days=dias)
     runs = list(client.list_runs(project_name=proyecto, is_root=True, start_time=desde))
     latencias = [(r.end_time - r.start_time).total_seconds() for r in runs if r.end_time]
@@ -31,7 +41,7 @@ def calcular(proyecto: str, dias: int = 7) -> dict:
         fb[clave] = {"promedio_pct": round(100 * sum(notas) / len(notas), 1) if notas else None, "n": len(notas)}
     n = len(runs)
     return {
-        "proyecto": proyecto,
+        "agente": agente, "entorno": entorno, "proyecto": proyecto,
         "periodo": f"{desde.date()} a {datetime.now(timezone.utc).date()}",
         "consultas": n,
         "latencia_p50_s": _pct(latencias, 50),
