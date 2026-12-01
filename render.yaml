@@ -22,7 +22,7 @@ services:
       - key: LANGSMITH_AGENT_ENVIRONMENT
         value: production
       - key: AGENTE_VERSION
-        value: v1
+        value: v2
       - key: MODELO
         value: gemini-3.5-flash-lite
       - key: MODELO_RESPALDO
