@@ -3,7 +3,9 @@
 Uso local:   python -m evaluacion.evaluar v1     (o v2)
 En la nube:  POST /admin/evaluar?version=v1  (corre en Render con las claves guardadas allí)
 """
+import os
 import sys
+import time
 import uuid
 
 from langchain_core.messages import HumanMessage
@@ -14,13 +16,24 @@ from backend.asistente.agente import construir_grafo, crear_modelo
 from backend.asistente.evaluadores import EVALUADORES_CODIGO, correccion_juez
 from evaluacion.dataset import crear_o_actualizar
 
+PAUSA_S = float(os.getenv("EVAL_PAUSA_S", "12"))
+
 
 def objetivo_para(version: str):
     grafo = construir_grafo(version=version)
 
     def objetivo(inputs: dict) -> dict:
-        res = grafo.invoke({"messages": [HumanMessage(inputs["pregunta"])]},
-                           config={"configurable": {"thread_id": str(uuid.uuid4())}})
+        # El plan gratuito permite 15 solicitudes por minuto: se espaciaron los ejemplos y se reintenta ante un 429
+        time.sleep(PAUSA_S)
+        for intento in range(3):
+            try:
+                res = grafo.invoke({"messages": [HumanMessage(inputs["pregunta"])]},
+                                   config={"configurable": {"thread_id": str(uuid.uuid4())}})
+                break
+            except Exception as e:
+                if "429" not in str(e) or intento == 2:
+                    raise
+                time.sleep(30)
         herramientas = [tc["name"] for m in res["messages"] for tc in (getattr(m, "tool_calls", None) or [])]
         final = res["messages"][-1].content
         final = final if isinstance(final, str) else " ".join(p.get("text", "") for p in final if isinstance(p, dict))
